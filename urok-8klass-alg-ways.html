@@ -1,0 +1,1602 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Информатика 8 класс: Способы записи алгоритмов — словесный, построчный, язык блок-схем</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-light: #dbeafe;
+      --accent: #0f766e;
+      --accent-light: #ccfbf1;
+      --success: #059669;
+      --success-light: #d1fae5;
+      --warning: #d97706;
+      --warning-light: #fef3c7;
+      --danger: #dc2626;
+      --danger-light: #fee2e2;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --radius: 16px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 56px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+
+    .topbar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .topbar-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .date-pill {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-light);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .timer-box {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transition: width 0.35s ease;
+    }
+
+    .nav-pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-top: 10px;
+      scrollbar-width: none;
+    }
+
+    .nav-pills::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-pill {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      padding: 8px 14px;
+      min-height: 44px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+
+    .nav-pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .nav-pill.done {
+      border-color: var(--success);
+      color: var(--success);
+      background: var(--success-light);
+    }
+
+    .nav-pill.active.done {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 20px auto 0;
+      padding: 0 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+      margin-bottom: 20px;
+      border: 1px solid rgba(203, 213, 225, 0.75);
+    }
+
+    .module {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .module.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: 1.28rem;
+      margin-bottom: 12px;
+      color: var(--primary-dark);
+    }
+
+    h3 {
+      font-size: 1.06rem;
+      margin: 16px 0 8px;
+    }
+
+    p {
+      margin-bottom: 12px;
+    }
+
+    ul, ol {
+      margin: 8px 0 14px 20px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    code {
+      font-family: "Courier New", Courier, monospace;
+      background: #e2e8f0;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 0.92em;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .time-tag {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-light);
+      padding: 4px 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .callout {
+      background: var(--surface-soft);
+      border-left: 4px solid var(--primary);
+      padding: 14px 16px;
+      border-radius: 0 12px 12px 0;
+      margin: 14px 0;
+    }
+
+    .callout.warn {
+      border-left-color: var(--warning);
+      background: var(--warning-light);
+    }
+
+    .callout.success {
+      border-left-color: var(--success);
+      background: var(--success-light);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin: 14px 0;
+    }
+
+    .info-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .info-box strong {
+      display: block;
+      font-size: 1.02rem;
+      margin-bottom: 6px;
+      color: var(--primary-dark);
+    }
+
+    .code-block {
+      background: #0f172a;
+      color: #e2e8f0;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.89rem;
+      line-height: 1.6;
+      padding: 14px 16px;
+      border-radius: 12px;
+      overflow-x: auto;
+      margin: 10px 0;
+      white-space: pre;
+    }
+
+    .interactive-zone {
+      background: #f8fafc;
+      border: 2px dashed #93c5fd;
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-top: 18px;
+    }
+
+    .interactive-title {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 18px;
+      min-height: 44px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: #cbd5e1;
+    }
+
+    .btn-success {
+      background: var(--success);
+    }
+
+    .btn-success:hover {
+      background: #047857;
+    }
+
+    .btn-sm {
+      padding: 8px 14px;
+      min-height: 44px;
+      font-size: 0.88rem;
+      border-radius: 9px;
+    }
+
+    .nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 11px 14px;
+      min-height: 44px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 1rem;
+      margin: 8px 0 12px;
+    }
+
+    /* Ментальная карта способов записи */
+    .mindmap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .mm-node {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      min-height: 44px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.18s;
+      font-family: inherit;
+      color: var(--text);
+    }
+
+    .mm-node:hover {
+      border-color: var(--primary);
+      background: #eff6ff;
+    }
+
+    .mm-node.active {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      box-shadow: 0 3px 12px rgba(29, 78, 216, 0.14);
+    }
+
+    .mm-node-title {
+      font-weight: 800;
+      font-size: 0.94rem;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+
+    .mm-node-sub {
+      font-size: 0.81rem;
+      color: var(--text-muted);
+    }
+
+    /* Карточки выбора */
+    .sort-item, .calc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+
+    .sort-item-text {
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+    }
+
+    .sort-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .choice-btn {
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      min-height: 44px;
+      border-radius: 9px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .choice-btn:hover {
+      background: #e2e8f0;
+    }
+
+    .choice-btn.selected {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .choice-btn.correct {
+      background: var(--success);
+      color: #fff;
+      border-color: var(--success);
+    }
+
+    .choice-btn.wrong {
+      background: var(--danger);
+      color: #fff;
+      border-color: var(--danger);
+    }
+
+    /* SVG сцены */
+    .svg-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin: 12px 0;
+      text-align: center;
+      overflow-x: auto;
+    }
+
+    .svg-box svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .svg-click {
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+
+    .svg-click:hover {
+      opacity: 0.84;
+    }
+
+    /* Таблица сравнения */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 12px 0;
+    }
+
+    table.cmp-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      font-size: 0.9rem;
+      min-width: 520px;
+    }
+
+    table.cmp-table th, table.cmp-table td {
+      border: 1px solid var(--border);
+      padding: 9px 11px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    table.cmp-table th {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    /* Синхронный трассировщик (Модуль 3) */
+    .tracer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      align-items: start;
+      margin-top: 10px;
+    }
+
+    .pseudo-panel {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 12px;
+      padding: 12px;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.87rem;
+      line-height: 1.75;
+    }
+
+    .pseudo-line {
+      padding: 2px 8px;
+      border-radius: 6px;
+      transition: background 0.2s;
+    }
+
+    .pseudo-line.active-line {
+      background: #f59e0b;
+      color: #0f172a;
+      font-weight: 800;
+    }
+
+    .trace-status {
+      background: #1e293b;
+      color: #38bdf8;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.86rem;
+      margin-top: 10px;
+      line-height: 1.55;
+    }
+
+    .calc-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-top: 10px;
+    }
+
+    .calc-input {
+      padding: 9px 12px;
+      min-height: 44px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      width: 155px;
+    }
+
+    /* Конструктор алгоритма */
+    .order-pool {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .order-chip {
+      background: var(--surface);
+      border: 1px solid var(--primary);
+      color: var(--primary-dark);
+      padding: 9px 14px;
+      min-height: 44px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s;
+    }
+
+    .order-chip:hover {
+      background: var(--primary-light);
+    }
+
+    .order-slot {
+      background: var(--surface);
+      border: 2px dashed var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 8px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .order-slot.filled {
+      border-style: solid;
+      border-color: var(--primary);
+      color: var(--text);
+      background: #fff;
+    }
+
+    /* Тест */
+    .quiz-q {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .quiz-opt {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 11px 14px;
+      min-height: 44px;
+      margin-top: 8px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.93rem;
+      transition: all 0.15s;
+    }
+
+    .quiz-opt:hover {
+      border-color: var(--primary);
+    }
+
+    .quiz-opt.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      font-weight: 600;
+    }
+
+    .quiz-opt.correct {
+      border-color: var(--success);
+      background: var(--success-light);
+      color: #065f46;
+      font-weight: 700;
+    }
+
+    .quiz-opt.wrong {
+      border-color: var(--danger);
+      background: var(--danger-light);
+      color: #991b1b;
+    }
+
+    .quiz-explain {
+      display: none;
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.87rem;
+      background: var(--warning-light);
+      border-left: 3px solid var(--warning);
+      color: #78350f;
+    }
+
+    /* Карточка результата */
+    .cert-box {
+      border: 3px solid var(--primary);
+      background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
+      border-radius: 18px;
+      padding: 24px;
+      text-align: center;
+      margin-top: 18px;
+    }
+
+    .cert-date-badge {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin: 6px 0 4px;
+    }
+
+    .cert-grade {
+      display: inline-block;
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--success);
+      background: var(--success-light);
+      padding: 8px 24px;
+      border-radius: 12px;
+      margin: 12px 0;
+    }
+
+    .feedback {
+      margin-top: 10px;
+      font-weight: 600;
+      font-size: 0.93rem;
+    }
+
+    @media (max-width: 600px) {
+      .card { padding: 16px; }
+      h1 { font-size: 1.32rem; }
+      h2 { font-size: 1.16rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-row">
+        <span class="badge">Информатика • 8 класс</span>
+        <span class="date-pill">Дата: 30.11.2026</span>
+        <span class="timer-box" id="timerDisplay">Время: 00:00 / 45:00</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressBar"></div>
+      </div>
+      <nav class="nav-pills" id="navPills">
+        <button class="nav-pill active" onclick="goToStep(0)">Старт</button>
+        <button class="nav-pill" onclick="goToStep(1)">1. Способы записи</button>
+        <button class="nav-pill" onclick="goToStep(2)">2. Язык блок-схем</button>
+        <button class="nav-pill" onclick="goToStep(3)">3. Трассировка и сборка</button>
+        <button class="nav-pill" onclick="goToStep(4)">4. Итоговый контроль</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ШАГ 0: ВВЕДЕНИЕ -->
+    <section class="module active" id="step-0">
+      <div class="card">
+        <span class="time-tag">Самостоятельный урок • 45 минут • 30 ноября 2026 г.</span>
+        <h1>Способы записи алгоритмов: словесный, построчный, язык блок-схем</h1>
+        <p>Прежде чем алгоритм станет работающей программой на Python или C++, его нужно чётко и понятно зафиксировать — для самого разработчика, коллег или учеников. В информатике 8 класса выделяют три главных способа описания алгоритмов до этапа кодирования: <strong>словесный</strong>, <strong>построчный (школьный алгоритмический язык)</strong> и <strong>графический (язык блок-схем)</strong>.</p>
+        <p>На этом уроке ты сравнишь один и тот же алгоритм в трёх разных формах, изучишь стандартные фигуры блок-схем по ГОСТ, запустишь синхронный трассировщик и пройдёшь итоговый контроль.</p>
+
+        <div class="callout">
+          <strong>План работы на урок (45 минут):</strong><br />
+          1. Сравнить словесную, построчную и графическую формы записи и пройти классификатор.<br />
+          2. Изучить 5 фигур языка блок-схем на интерактивной SVG-схеме и сопоставить команды с блоками.<br />
+          3. Запустить синхронный трассировщик алгоритма, собрать 5 шагов поиска максимума и выполнить тест (8 вопросов).
+        </div>
+
+        <label for="studentNameInput"><strong>Введи фамилию, имя и класс перед началом:</strong></label>
+        <input type="text" id="studentNameInput" class="input-field" placeholder="Например: Захаров Егор, 8-А" />
+
+        <div class="nav-footer">
+          <span></span>
+          <button class="btn" onclick="startLesson()">Начать урок →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ШАГ 1: СПОСОБЫ ЗАПИСИ АЛГОРИТМОВ -->
+    <section class="module" id="step-1">
+      <div class="card">
+        <span class="time-tag">Модуль 1 • Рекомендуемое время: 11 минут</span>
+        <h2>1. Словесный, построчный и графический способы записи</h2>
+        <p>Выбор формы записи алгоритма зависит от сложности задачи и от того, кто будет его читать. Нажимай на карточки ниже, чтобы увидеть, как <strong>одна и та же задача</strong> («Вычисление среднего арифметического двух чисел») выглядит в каждой из трёх форм:</p>
+
+        <div class="mindmap-grid" id="waysTabs">
+          <button class="mm-node active" onclick="showWayExample('verbal', this)">
+            <div class="mm-node-title">1. Словесный способ</div>
+            <div class="mm-node-sub">Обычный разговорный текст</div>
+          </button>
+          <button class="mm-node" onclick="showWayExample('line', this)">
+            <div class="mm-node-title">2. Построчная запись</div>
+            <div class="mm-node-sub">Список шагов / ШАЯ</div>
+          </button>
+          <button class="mm-node" onclick="showWayExample('flow', this)">
+            <div class="mm-node-title">3. Язык блок-схем</div>
+            <div class="mm-node-sub">Графические блоки и стрелки</div>
+          </button>
+        </div>
+
+        <div class="info-box" id="wayExampleBox"></div>
+
+        <h3>Сравнительная таблица способов записи</h3>
+        <div class="table-wrap">
+          <table class="cmp-table">
+            <thead>
+              <tr>
+                <th>Способ записи</th>
+                <th>Главное достоинство</th>
+                <th>Главный недостаток</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Словесный</strong></td>
+                <td>Не требует знания специальных правил, понятен любому человеку</td>
+                <td>Многословность и риск <em>неоднозначного толкования</em> отдельных фраз</td>
+              </tr>
+              <tr>
+                <td><strong>Построчный / ШАЯ (псевдокод)</strong></td>
+                <td>Компактность, строгий порядок команд, легко перевести в код на Python или C++</td>
+                <td>Требует знания служебных слов (<code>алг</code>, <code>нач</code>, <code>кон</code>, <code>:=</code>)</td>
+              </tr>
+              <tr>
+                <td><strong>Язык блок-схем</strong></td>
+                <td>Максимальная наглядность ветвлений, циклов и связей между шагами</td>
+                <td>Громоздкость для больших программ (на сотни строк), трудоёмкость отрисовки</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout warn">
+          <strong>Важно про знак присваивания <code>:=</code> в построчной записи:</strong><br />
+          В школьном алгоритмическом языке (ШАЯ) команда <code>s := a + b</code> читается «переменной <i>s</i> присвоить значение суммы <i>a + b</i>». Это <em>не равенство</em> из математики, а команда записи нового значения в ячейку памяти!
+        </div>
+
+        <div class="interactive-zone">
+          <div class="interactive-title">Тренажёр: Определи способ записи алгоритма по описанию или фрагменту</div>
+          <div id="m1Container"></div>
+          <button class="btn btn-sm" onclick="checkM1()">Проверить ответы</button>
+          <div class="feedback" id="m1Feedback"></div>
+        </div>
+
+        <div class="nav-footer">
+          <button class="btn btn-secondary" onclick="goToStep(0)">← Назад</button>
+          <button class="btn" onclick="goToStep(2)">Дальше: Язык блок-схем (ГОСТ) →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ШАГ 2: ЯЗЫК БЛОК-СХЕМ (ГОСТ 19.701-90) -->
+    <section class="module" id="step-2">
+      <div class="card">
+        <span class="time-tag">Модуль 2 • Рекомендуемое время: 12 минут</span>
+        <h2>2. Язык блок-схем: стандартные фигуры и правила построения</h2>
+        <p><strong>Блок-схема</strong> — это графическое представление алгоритма, в котором каждая операция изображается строго определённой геометрической фигурой (<strong>блоком</strong>) по стандарту <strong>ГОСТ 19.701-90</strong>, а последовательность переходов задаётся <strong>линиями потока (стрелками)</strong>.</p>
+
+        <div class="interactive-zone">
+          <div class="interactive-title">Интерактивный SVG-справочник: 5 базовых блоков ГОСТ</div>
+          <p style="font-size: 0.92rem;"><strong>Нажимай на фигуры блок-схемы</strong> (или на кнопки ниже), чтобы изучить их точное название, правила входов/выходов и примеры записи:</p>
+
+          <div class="svg-box">
+            <svg viewBox="0 0 600 120" style="max-width:600px;">
+              <!-- 1. Терминатор -->
+              <g class="svg-click" onclick="showGostBlock('term')">
+                <rect x="10" y="28" width="102" height="44" rx="22" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5" />
+                <text x="61" y="55" font-size="12" font-weight="bold" text-anchor="middle" fill="#1e3a8a">Начало</text>
+                <text x="61" y="96" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#475569">1. Терминатор</text>
+              </g>
+              <!-- 2. Данные (ввод/вывод) -->
+              <g class="svg-click" onclick="showGostBlock('io')">
+                <polygon points="142,28 232,28 218,72 128,72" fill="#ccfbf1" stroke="#0f766e" stroke-width="2.5" />
+                <text x="180" y="55" font-size="12" font-weight="bold" text-anchor="middle" fill="#115e59">ввод a, b</text>
+                <text x="180" y="96" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#475569">2. Ввод / Вывод</text>
+              </g>
+              <!-- 3. Процесс -->
+              <g class="svg-click" onclick="showGostBlock('proc')">
+                <rect x="250" y="28" width="104" height="44" rx="3" fill="#d1fae5" stroke="#059669" stroke-width="2.5" />
+                <text x="302" y="55" font-size="12" font-weight="bold" text-anchor="middle" fill="#065f46">s := a + b</text>
+                <text x="302" y="96" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#475569">3. Процесс</text>
+              </g>
+              <!-- 4. Решение -->
+              <g class="svg-click" onclick="showGostBlock('dec')">
+                <polygon points="418,18 470,50 418,82 366,50" fill="#fef3c7" stroke="#d97706" stroke-width="2.5" />
+                <text x="418" y="54" font-size="12" font-weight="bold" text-anchor="middle" fill="#92400e">a &gt; b?</text>
+                <text x="418" y="96" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#475569">4. Решение</text>
+              </g>
+              <!-- 5. Модификация (цикл) -->
+              <g class="svg-click" onclick="showGostBlock('mod')">
+                <polygon points="498,28 574,28 590,50 574,72 498,72 482,50" fill="#ede9fe" stroke="#6d28d9" stroke-width="2.5" />
+                <text x="536" y="54" font-size="11" font-weight="bold" text-anchor="middle" fill="#4c1d95">i = 1..10</text>
+                <text x="536" y="96" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#475569">5. Цикл</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="sort-buttons" style="justify-content: center; margin-bottom: 10px;" id="gostBtns">
+            <button class="choice-btn selected" onclick="showGostBlock('term', this)">1. Терминатор (овал)</button>
+            <button class="choice-btn" onclick="showGostBlock('io', this)">2. Ввод/вывод</button>
+            <button class="choice-btn" onclick="showGostBlock('proc', this)">3. Процесс</button>
+            <button class="choice-btn" onclick="showGostBlock('dec', this)">4. Решение (ромб)</button>
+            <button class="choice-btn" onclick="showGostBlock('mod', this)">5. Модификация (цикл)</button>
+          </div>
+
+          <div class="info-box" id="gostDescBox"></div>
+
+          <hr style="margin: 18px 0; border: none; border-top: 1px solid var(--border);" />
+
+          <div class="interactive-title">Тренажёр: В какую фигуру ГОСТ поместить каждую команду?</div>
+          <div id="m2Container"></div>
+          <button class="btn btn-sm" onclick="checkM2()">Проверить соответствие</button>
+          <div class="feedback" id="m2Feedback"></div>
+        </div>
+
+        <div class="nav-footer">
+          <button class="btn btn-secondary" onclick="goToStep(1)">← Назад</button>
+          <button class="btn" onclick="goToStep(3)">Дальше: Синхронный трассировщик →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ШАГ 3: СИНХРОННЫЙ ТРАССИРОВЩИК И КОНСТРУКТОР -->
+    <section class="module" id="step-3">
+      <div class="card">
+        <span class="time-tag">Модуль 3 • Рекомендуемое время: 14 минут</span>
+        <h2>3. Практикум: Синхронная трассировка и сборка алгоритма</h2>
+
+        <div class="interactive-zone">
+          <div class="interactive-title">Практикум 3.1: Синхронный трассировщик (Блок-схема + Построчная запись)</div>
+          <p style="font-size: 0.92rem;">Выбери исходное число <strong>x</strong> и нажми <strong>«▶ Запустить трассировку»</strong>, чтобы проследить, как один и тот же алгоритм одновременно выполняется на блок-схеме и в построчной записи (ШАЯ). Особое внимание обрати на граничный случай <code>x = 5</code>!</p>
+
+          <div class="sort-buttons" style="justify-content: center; margin-bottom: 10px;" id="traceInputBtns">
+            <button class="choice-btn selected" onclick="setTraceX(2, this)">Тест: x = 2</button>
+            <button class="choice-btn" onclick="setTraceX(5, this)">Граница: x = 5</button>
+            <button class="choice-btn" onclick="setTraceX(8, this)">Тест: x = 8</button>
+            <button class="btn btn-sm btn-success" onclick="runSyncTrace()">▶ Запустить трассировку</button>
+          </div>
+
+          <div class="tracer-grid">
+            <div class="svg-box" style="margin-top: 0;" id="traceFlowSvg"></div>
+
+            <div>
+              <div style="font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; color: var(--primary-dark);">
+                Построчная запись (школьный алгоритмический язык):
+              </div>
+              <div class="pseudo-panel" id="pseudoCodePanel">
+                <div class="pseudo-line" id="pl-0">алг Вычисление_Y (цел x, y)</div>
+                <div class="pseudo-line" id="pl-1">нач</div>
+                <div class="pseudo-line" id="pl-2">&nbsp;&nbsp;ввод x</div>
+                <div class="pseudo-line" id="pl-3">&nbsp;&nbsp;если x &gt; 5</div>
+                <div class="pseudo-line" id="pl-4">&nbsp;&nbsp;&nbsp;&nbsp;то y := x * 2 - 4</div>
+                <div class="pseudo-line" id="pl-5">&nbsp;&nbsp;&nbsp;&nbsp;иначе y := x + 10</div>
+                <div class="pseudo-line" id="pl-6">&nbsp;&nbsp;все</div>
+                <div class="pseudo-line" id="pl-7">&nbsp;&nbsp;вывод y</div>
+                <div class="pseudo-line" id="pl-8">кон</div>
+              </div>
+              <div class="trace-status" id="traceStatusOut">Выбери тестовое значение x и нажми «Запустить трассировку».</div>
+            </div>
+          </div>
+
+          <div class="calc-card" style="margin-top: 14px;">
+            <div><strong>Контрольная трассировка:</strong> Вычисли самостоятельно, какое значение <strong>y</strong> выведет этот алгоритм для новых входных данных:</div>
+            <div class="calc-row">
+              <span>Если <strong>x = 7</strong>, то y =</span>
+              <input type="number" id="tr-ans1" class="calc-input" style="width: 110px;" placeholder="Число" />
+              <span style="margin-left: 8px;">Если <strong>x = 3</strong>, то y =</span>
+              <input type="number" id="tr-ans2" class="calc-input" style="width: 110px;" placeholder="Число" />
+              <button class="btn btn-sm" onclick="checkTraceTasks()">Проверить</button>
+            </div>
+            <div class="feedback" id="m3aFeedback"></div>
+          </div>
+
+          <hr style="margin: 20px 0; border: none; border-top: 1px solid var(--border);" />
+
+          <div class="interactive-title">Практикум 3.2: Собери построчную запись алгоритма нахождения максимума из a и b</div>
+          <p style="font-size: 0.92rem;">Нажимай на строки алгоритма в правильном порядке от 1-го до 5-го шага:</p>
+
+          <div class="order-pool" id="orderPool"></div>
+          <div id="orderSlots">
+            <div class="order-slot" id="slot-0">Шаг 1: ...</div>
+            <div class="order-slot" id="slot-1">Шаг 2: ...</div>
+            <div class="order-slot" id="slot-2">Шаг 3: ...</div>
+            <div class="order-slot" id="slot-3">Шаг 4: ...</div>
+            <div class="order-slot" id="slot-4">Шаг 5: ...</div>
+          </div>
+
+          <div style="margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap;">
+            <button class="btn btn-sm btn-secondary" onclick="resetOrder()">Сбросить</button>
+            <button class="btn btn-sm" onclick="checkOrder()">Проверить алгоритм</button>
+          </div>
+          <div class="feedback" id="m3bFeedback"></div>
+        </div>
+
+        <div class="nav-footer">
+          <button class="btn btn-secondary" onclick="goToStep(2)">← Назад</button>
+          <button class="btn" onclick="goToStep(4)">Перейти к итоговому контролю →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ШАГ 4: ИТОГОВЫЙ КОНТРОЛЬ -->
+    <section class="module" id="step-4">
+      <div class="card">
+        <span class="time-tag">Модуль 4 • Рекомендуемое время: 8 минут</span>
+        <h2>4. Итоговый контроль знаний</h2>
+        <p>Ответь на 8 вопросов по всем разделам урока. После проверки ты увидишь пояснения к ошибочным ответам и получишь именную карточку с оценкой.</p>
+
+        <div id="finalQuizContainer"></div>
+
+        <button class="btn btn-success" style="width: 100%; margin-top: 10px;" onclick="finishLesson()">Завершить урок и получить оценку</button>
+
+        <div id="certificateSection" style="display: none;">
+          <div class="cert-box">
+            <div style="font-size: 0.88rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); font-weight: 700;">
+              Карточка прохождения урока • Информатика 8 класс
+            </div>
+            <div class="cert-date-badge">Дата урока: 30 ноября 2026 г. (30.11.2026)</div>
+            <h2 id="certStudentName" style="margin: 8px 0; color: var(--text);">Ученик 8 класса</h2>
+            <p style="margin-bottom: 4px;">Тема: «Способы записи алгоритмов: словесный, построчный, язык блок-схем»</p>
+            <div class="cert-grade" id="certGradeText">Оценка: 5 (Отлично)</div>
+            <p id="certStats" style="font-weight: 600;"></p>
+            <p id="certPracticeSummary" style="font-size: 0.9rem; color: var(--text-muted);"></p>
+            <p id="certCode" style="font-family: monospace; font-size: 0.9rem; color: var(--text-muted); margin-top: 4px;"></p>
+            <div class="callout success" style="text-align: left; margin-top: 12px;">
+              Сделай скриншот этой карточки и отправь учителю для выставления оценки в журнал!
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-footer">
+          <button class="btn btn-secondary" onclick="goToStep(3)">← Вернуться к практикуму</button>
+          <button class="btn btn-secondary btn-sm" onclick="resetAll()">Пройти заново</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // --- СОСТОЯНИЕ УРОКА ---
+    const state = {
+      currentStep: 0,
+      completedSteps: [false, false, false, false, false],
+      secondsElapsed: 0,
+      studentName: "",
+      traceX: 2,
+      traceTimer: null,
+      m3aDone: false,
+      m3bDone: false
+    };
+
+    // --- ТАЙМЕР ---
+    setInterval(() => {
+      state.secondsElapsed++;
+      const m = String(Math.floor(state.secondsElapsed / 60)).padStart(2, "0");
+      const s = String(state.secondsElapsed % 60).padStart(2, "0");
+      document.getElementById("timerDisplay").textContent = `Время: ${m}:${s} / 45:00`;
+    }, 1000);
+
+    // --- НАВИГАЦИЯ ---
+    function goToStep(idx) {
+      document.querySelectorAll(".module").forEach((el, i) => el.classList.toggle("active", idx === i));
+      document.querySelectorAll(".nav-pill").forEach((pill, i) => {
+        pill.classList.toggle("active", idx === i);
+        pill.classList.toggle("done", state.completedSteps[i]);
+      });
+      state.currentStep = idx;
+      updateProgress();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function markStepDone(idx) {
+      state.completedSteps[idx] = true;
+      const pills = document.querySelectorAll(".nav-pill");
+      if (pills[idx]) pills[idx].classList.add("done");
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const done = state.completedSteps.filter(Boolean).length;
+      const pct = Math.min(100, Math.round((done / 4) * 100));
+      document.getElementById("progressBar").style.width = `${pct}%`;
+    }
+
+    function startLesson() {
+      const val = document.getElementById("studentNameInput").value.trim();
+      state.studentName = val || "Ученик 8 класса";
+      markStepDone(0);
+      goToStep(1);
+    }
+
+    // --- УНИВЕРСАЛЬНЫЙ РЕНДЕР ТРЕНАЖЁРОВ ---
+    const sortStorage = { m1Container: {}, m2Container: {} };
+
+    function buildSortModule(containerId, items, options) {
+      const box = document.getElementById(containerId);
+      box.innerHTML = "";
+      items.forEach((item, idx) => {
+        const div = document.createElement("div");
+        div.className = "sort-item";
+        div.innerHTML = `
+          <div class="sort-item-text"><strong>${idx + 1}.</strong> ${item.text}</div>
+          <div class="sort-buttons" id="${containerId}-btns-${idx}">
+            ${options.map(opt => `
+              <button class="choice-btn" onclick="selectSortOption('${containerId}', ${idx}, '${opt}', this)">${opt}</button>
+            `).join("")}
+          </div>
+        `;
+        box.appendChild(div);
+      });
+    }
+
+    function selectSortOption(containerId, idx, opt, btn) {
+      sortStorage[containerId][idx] = opt;
+      const group = document.getElementById(`${containerId}-btns-${idx}`);
+      group.querySelectorAll(".choice-btn").forEach(b => b.classList.remove("selected", "correct", "wrong"));
+      btn.classList.add("selected");
+    }
+
+    function evaluateSortModule(containerId, items, feedbackId, onSuccess) {
+      let ok = 0;
+      items.forEach((item, idx) => {
+        const group = document.getElementById(`${containerId}-btns-${idx}`);
+        const chosen = sortStorage[containerId][idx];
+        group.querySelectorAll(".choice-btn").forEach(b => {
+          b.classList.remove("selected", "correct", "wrong");
+          if (b.textContent === chosen) {
+            if (chosen === item.answer) {
+              b.classList.add("correct");
+              ok++;
+            } else {
+              b.classList.add("wrong");
+            }
+          }
+        });
+      });
+      const fb = document.getElementById(feedbackId);
+      if (ok === items.length) {
+        fb.style.color = "var(--success)";
+        fb.textContent = `Отлично! Все ${ok} из ${items.length} ответов верны!`;
+        if (onSuccess) onSuccess();
+      } else {
+        fb.style.color = "var(--warning)";
+        fb.textContent = `Правильно: ${ok} из ${items.length}. Исправь выделенные красным пункты.`;
+      }
+    }
+
+    // --- МОДУЛЬ 1: ПРИМЕРЫ 3 СПОСОБОВ ЗАПИСИ ---
+    const wayExamples = {
+      verbal: `
+        <strong>1. Словесный способ (естественный язык):</strong>
+        <p style="margin-bottom:6px;">«Чтобы найти среднее арифметическое двух чисел, нужно взять первое число, прибавить к нему второе число, полученную сумму разделить пополам и сообщить получившийся результат».</p>
+        <div style="font-size:0.88rem; color:var(--text-muted);">Хорош для бытовых инструкций, но в сложных задачах с ветвлениями и циклами быстро становится запутанным.</div>
+      `,
+      line: `
+        <strong>2. Построчная запись (школьный алгоритмический язык — ШАЯ):</strong>
+        <div class="code-block">алг Среднее (вещ a, b, s)
+нач
+  ввод a, b
+  s := (a + b) / 2
+  вывод s
+кон</div>
+        <div style="font-size:0.88rem; color:var(--text-muted);">Каждая команда записана на отдельной строке строго по порядку с использованием служебных слов и математических выражений.</div>
+      `,
+      flow: `
+        <strong>3. Язык блок-схем (графический способ):</strong>
+        <div class="svg-box" style="margin:8px 0;">
+          <svg viewBox="0 0 460 66" style="max-width:460px;">
+            <rect x="6" y="16" width="68" height="34" rx="17" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2" />
+            <text x="40" y="37" font-size="11" font-weight="bold" text-anchor="middle" fill="#1e3a8a">Начало</text>
+            <line x1="74" y1="33" x2="94" y2="33" stroke="#475569" stroke-width="2" />
+            <polygon points="90,29 98,33 90,37" fill="#475569" />
+
+            <polygon points="104,16 174,16 164,50 94,50" fill="#ccfbf1" stroke="#0f766e" stroke-width="2" />
+            <text x="134" y="37" font-size="11" font-weight="bold" text-anchor="middle" fill="#115e59">ввод a, b</text>
+            <line x1="170" y1="33" x2="190" y2="33" stroke="#475569" stroke-width="2" />
+            <polygon points="186,29 194,33 186,37" fill="#475569" />
+
+            <rect x="194" y="16" width="96" height="34" rx="3" fill="#d1fae5" stroke="#059669" stroke-width="2" />
+            <text x="242" y="37" font-size="11" font-weight="bold" text-anchor="middle" fill="#065f46">s := (a + b) / 2</text>
+            <line x1="290" y1="33" x2="310" y2="33" stroke="#475569" stroke-width="2" />
+            <polygon points="306,29 314,33 306,37" fill="#475569" />
+
+            <polygon points="320,16 382,16 372,50 310,50" fill="#ccfbf1" stroke="#0f766e" stroke-width="2" />
+            <text x="346" y="37" font-size="11" font-weight="bold" text-anchor="middle" fill="#115e59">вывод s</text>
+            <line x1="378" y1="33" x2="394" y2="33" stroke="#475569" stroke-width="2" />
+            <polygon points="390,29 398,33 390,37" fill="#475569" />
+
+            <rect x="398" y="16" width="56" height="34" rx="17" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2" />
+            <text x="426" y="37" font-size="11" font-weight="bold" text-anchor="middle" fill="#1e3a8a">Конец</text>
+          </svg>
+        </div>
+        <div style="font-size:0.88rem; color:var(--text-muted);">Наглядно показывает последовательность шагов и тип каждой операции формой блока.</div>
+      `
+    };
+
+    function showWayExample(key, btn) {
+      document.querySelectorAll("#waysTabs .mm-node").forEach(el => el.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      document.getElementById("wayExampleBox").innerHTML = wayExamples[key];
+    }
+    showWayExample("verbal");
+
+    const m1Data = [
+      { text: "Инструкция по сборке стола, написанная обычным связным текстом без формул и схем.", answer: "Словесный способ" },
+      { text: "Запись со служебными словами «алг», «нач», «кон» и оператором присваивания «:=» на отдельных строках.", answer: "Построчный (ШАЯ)" },
+      { text: "Наиболее наглядный способ изображения ветвлений и циклов при помощи фигур и стрелок.", answer: "Язык блок-схем" },
+      { text: "Способ записи, который чаще всего страдает от многословности и неоднозначности формулировок.", answer: "Словесный способ" },
+      { text: "Нумерованный список чётких шагов, который проще всего перевести на язык программирования Python.", answer: "Построчный (ШАЯ)" }
+    ];
+    buildSortModule("m1Container", m1Data, ["Словесный способ", "Построчный (ШАЯ)", "Язык блок-схем"]);
+    function checkM1() {
+      evaluateSortModule("m1Container", m1Data, "m1Feedback", () => markStepDone(1));
+    }
+
+    // --- МОДУЛЬ 2: СПРАВОЧНИК ГОСТ И ТРЕНАЖЁР ---
+    const gostDetails = {
+      term: "<strong>1. Терминатор (овал / скруглённый прямоугольник):</strong> обозначает <em>Начало</em> или <em>Конец</em> алгоритма. Из блока «Начало» выходит 1 стрелка; в блок «Конец» входит 1 стрелка (выходов нет).",
+      io: "<strong>2. Блок данных (параллелограмм):</strong> обозначает <em>ввод</em> исходных значений (например, <code>ввод a, b</code>) или <em>вывод</em> результатов работы алгоритма (<code>вывод s</code>). Имеет 1 вход и 1 выход.",
+      proc: "<strong>3. Блок процесса (прямоугольник):</strong> обозначает выполнение одного или нескольких действий — вычислений, присваивания (<code>x := x + 1</code>), команд исполнителю. Имеет 1 вход и 1 выход.",
+      dec: "<strong>4. Блок решения / условия (ромб):</strong> проверяет логическое условие (<code>a &gt; b?</code>, <code>x == 0?</code>). Всегда имеет <strong>1 вход</strong> и ровно <strong>2 подписанных выхода</strong> — <code>Да</code> (Истина) и <code>Нет</code> (Ложь).",
+      mod: "<strong>5. Блок модификации (шестиугольник):</strong> задаёт заголовок <em>цикла с известным числом повторений (с параметром)</em>, например, <code>для i от 1 до 10</code>."
+    };
+
+    function showGostBlock(key, btn) {
+      const btns = document.getElementById("gostBtns").querySelectorAll(".choice-btn");
+      btns.forEach(b => b.classList.remove("selected"));
+      if (btn) {
+        btn.classList.add("selected");
+      } else {
+        const idx = ["term", "io", "proc", "dec", "mod"].indexOf(key);
+        if (idx >= 0 && btns[idx]) btns[idx].classList.add("selected");
+      }
+      document.getElementById("gostDescBox").innerHTML = gostDetails[key];
+    }
+    showGostBlock("term");
+
+    const m2Data = [
+      { text: "Команда вычисления площади круга: S := 3.14 * r * r", answer: "Прямоугольник (процесс)" },
+      { text: "Проверка условия делимости числа на 2: n mod 2 = 0?", answer: "Ромб (решение)" },
+      { text: "Запрос исходных данных с клавиатуры: ввод x, y", answer: "Параллелограмм (ввод/вывод)" },
+      { text: "Заголовок цикла с счётчиком: для k от 1 до 20", answer: "Шестиугольник (цикл)" },
+      { text: "Завершение работы алгоритма: Конец", answer: "Овал (терминатор)" }
+    ];
+    buildSortModule("m2Container", m2Data, [
+      "Овал (терминатор)",
+      "Параллелограмм (ввод/вывод)",
+      "Прямоугольник (процесс)",
+      "Ромб (решение)",
+      "Шестиугольник (цикл)"
+    ]);
+    function checkM2() {
+      evaluateSortModule("m2Container", m2Data, "m2Feedback", () => markStepDone(2));
+    }
+
+    // --- МОДУЛЬ 3.1: СИНХРОННЫЙ ТРАССИРОВЩИК (SVG + ШАЯ) ---
+    function renderTraceFlowSvg(activeId = "") {
+      const col = (id, defFill, defStroke) => {
+        if (activeId === id) return { f: "#fef08a", s: "#d97706", w: 3.5 };
+        return { f: defFill, s: defStroke, w: 2 };
+      };
+      const bStart = col("start", "#dbeafe", "#1d4ed8");
+      const bIn = col("in", "#ccfbf1", "#0f766e");
+      const bCond = col("cond", "#fef3c7", "#d97706");
+      const bYes = col("yes", "#d1fae5", "#059669");
+      const bNo = col("no", "#d1fae5", "#059669");
+      const bOut = col("out", "#ccfbf1", "#0f766e");
+      const bEnd = col("end", "#dbeafe", "#1d4ed8");
+
+      const svg = `
+        <svg viewBox="0 0 360 330" style="max-width:360px;">
+          <!-- Начало -->
+          <rect x="130" y="6" width="100" height="30" rx="15" fill="${bStart.f}" stroke="${bStart.s}" stroke-width="${bStart.w}" />
+          <text x="180" y="25" font-size="11" font-weight="bold" text-anchor="middle" fill="#0f172a">Начало</text>
+          <line x1="180" y1="36" x2="180" y2="50" stroke="#475569" stroke-width="2" />
+
+          <!-- Ввод x -->
+          <polygon points="136,50 236,50 224,80 124,80" fill="${bIn.f}" stroke="${bIn.s}" stroke-width="${bIn.w}" />
+          <text x="180" y="69" font-size="11" font-weight="bold" text-anchor="middle" fill="#0f172a">ввод x</text>
+          <line x1="180" y1="80" x2="180" y2="96" stroke="#475569" stroke-width="2" />
+
+          <!-- Ромб x > 5 -->
+          <polygon points="180,96 238,124 180,152 122,124" fill="${bCond.f}" stroke="${bCond.s}" stroke-width="${bCond.w}" />
+          <text x="180" y="128" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#0f172a">x &gt; 5 ?</text>
+
+          <!-- Ветвь ДА (влево) -->
+          <polyline points="122,124 72,124 72,166" fill="none" stroke="#059669" stroke-width="2.2" />
+          <text x="95" y="117" font-size="10.5" font-weight="bold" fill="#059669">Да</text>
+          <rect x="14" y="166" width="116" height="36" rx="4" fill="${bYes.f}" stroke="${bYes.s}" stroke-width="${bYes.w}" />
+          <text x="72" y="188" font-size="11" font-weight="bold" text-anchor="middle" fill="#0f172a">y := x * 2 - 4</text>
+
+          <!-- Ветвь НЕТ (вправо) -->
+          <polyline points="238,124 288,124 288,166" fill="none" stroke="#dc2626" stroke-width="2.2" />
+          <text x="262" y="117" font-size="10.5" font-weight="bold" fill="#dc2626">Нет</text>
+          <rect x="230" y="166" width="116" height="36" rx="4" fill="${bNo.f}" stroke="${bNo.s}" stroke-width="${bNo.w}" />
+          <text x="288" y="188" font-size="11" font-weight="bold" text-anchor="middle" fill="#0f172a">y := x + 10</text>
+
+          <!-- Слияние ветвей -->
+          <polyline points="72,202 72,224 180,224" fill="none" stroke="#475569" stroke-width="2" />
+          <polyline points="288,202 288,224 180,224" fill="none" stroke="#475569" stroke-width="2" />
+          <line x1="180" y1="224" x2="180" y2="240" stroke="#475569" stroke-width="2" />
+
+          <!-- Вывод y -->
+          <polygon points="136,240 236,240 224,270 124,270" fill="${bOut.f}" stroke="${bOut.s}" stroke-width="${bOut.w}" />
+          <text x="180" y="259" font-size="11" font-weight="bold" text-anchor="middle" fill="#0f172a">вывод y</text>
+          <line x1="180" y1="270" x2="180" y2="288" stroke="#475569" stroke-width="2" />
+
+          <!-- Конец -->
+          <rect x="130" y="288" width="100" height="30" rx="15" fill="${bEnd.f}" stroke="${bEnd.s}" stroke-width="${bEnd.w}" />
+          <text x="180" y="307" font-size="11" font-weight="bold" text-anchor="middle" fill="#0f172a">Конец</text>
+        </svg>
+      `;
+      document.getElementById("traceFlowSvg").innerHTML = svg;
+    }
+
+    function highlightPseudoLine(lineIdx) {
+      document.querySelectorAll(".pseudo-line").forEach((el, i) => {
+        el.classList.toggle("active-line", i === lineIdx);
+      });
+    }
+
+    function setTraceX(xVal, btn) {
+      if (state.traceTimer) clearInterval(state.traceTimer);
+      state.traceX = xVal;
+      document.getElementById("traceInputBtns").querySelectorAll(".choice-btn").forEach(b => b.classList.remove("selected"));
+      btn.classList.add("selected");
+      renderTraceFlowSvg("");
+      highlightPseudoLine(-1);
+      document.getElementById("traceStatusOut").textContent = `Выбрано x = ${xVal}. Нажми «Запустить трассировку».`;
+    }
+
+    function runSyncTrace() {
+      if (state.traceTimer) clearInterval(state.traceTimer);
+      const x = state.traceX;
+      const condTrue = x > 5;
+      const y = condTrue ? (x * 2 - 4) : (x + 10);
+
+      const steps = [
+        { svg: "start", pl: 1, msg: `Шаг 1: Старт алгоритма.` },
+        { svg: "in", pl: 2, msg: `Шаг 2: Введена переменная x = ${x}.` },
+        { svg: "cond", pl: 3, msg: `Шаг 3: Проверка условия ${x} > 5 → ${condTrue ? "ДА (Истина)" : "НЕТ (Ложь)"}.` },
+        condTrue
+          ? { svg: "yes", pl: 4, msg: `Шаг 4 (ветвь ДА): y := ${x} * 2 - 4 = ${y}.` }
+          : { svg: "no", pl: 5, msg: `Шаг 4 (ветвь НЕТ): y := ${x} + 10 = ${y}.` },
+        { svg: "out", pl: 7, msg: `Шаг 5: Вывод результата на экран: y = ${y}.` },
+        { svg: "end", pl: 8, msg: `Готово! Алгоритм завершён. При x = ${x} получен ответ y = ${y}.` }
+      ];
+
+      let i = 0;
+      state.traceTimer = setInterval(() => {
+        if (i >= steps.length) {
+          clearInterval(state.traceTimer);
+          return;
+        }
+        renderTraceFlowSvg(steps[i].svg);
+        highlightPseudoLine(steps[i].pl);
+        document.getElementById("traceStatusOut").textContent = steps[i].msg;
+        i++;
+      }, 800);
+    }
+    renderTraceFlowSvg("");
+
+    function checkTraceTasks() {
+      const v1 = Number(document.getElementById("tr-ans1").value.trim());
+      const v2 = Number(document.getElementById("tr-ans2").value.trim());
+      const fb = document.getElementById("m3aFeedback");
+
+      if (v1 === 10 && v2 === 13) {
+        state.m3aDone = true;
+        fb.style.color = "var(--success)";
+        fb.textContent = "Верно! При x = 7 (7 > 5 → Да) получаем 7×2 − 4 = 10; при x = 3 (3 > 5 → Нет) получаем 3 + 10 = 13.";
+        if (state.m3aDone && state.m3bDone) markStepDone(3);
+      } else {
+        fb.style.color = "var(--danger)";
+        fb.textContent = "Есть ошибка в расчёте. Проверь условие x > 5 отдельно для 7 (ветвь Да) и для 3 (ветвь Нет).";
+      }
+    }
+
+    // --- МОДУЛЬ 3.2: КОНСТРУКТОР ПОСТРОЧНОГО АЛГОРИТМА ---
+    const orderSteps = [
+      { id: "a1", label: "нач (начало алгоритма поиска большего числа)" },
+      { id: "a2", label: "ввод a, b (получение двух различных чисел)" },
+      { id: "a3", label: "если a > b то m := a иначе m := b все" },
+      { id: "a4", label: "вывод m (сообщение наибольшего числа)" },
+      { id: "a5", label: "кон (завершение работы алгоритма)" }
+    ];
+    const correctSequence = ["a1", "a2", "a3", "a4", "a5"];
+    let userSequence = [];
+
+    function initOrder() {
+      const pool = document.getElementById("orderPool");
+      pool.innerHTML = "";
+      const shuffled = [...orderSteps].sort(() => Math.random() - 0.5);
+      shuffled.forEach(item => {
+        pool.innerHTML += `<button class="order-chip" id="chip-${item.id}" onclick="pickOrderStep('${item.id}', '${item.label}')">${item.label}</button>`;
+      });
+    }
+
+    function pickOrderStep(id, label) {
+      if (userSequence.length >= 5 || userSequence.includes(id)) return;
+      userSequence.push(id);
+      document.getElementById(`chip-${id}`).style.display = "none";
+      const idx = userSequence.length - 1;
+      const slot = document.getElementById(`slot-${idx}`);
+      slot.classList.add("filled");
+      slot.textContent = `Шаг ${idx + 1}: ${label}`;
+    }
+
+    function resetOrder() {
+      userSequence = [];
+      document.querySelectorAll(".order-chip").forEach(el => el.style.display = "inline-block");
+      for (let i = 0; i < 5; i++) {
+        const slot = document.getElementById(`slot-${i}`);
+        slot.classList.remove("filled");
+        slot.style.borderColor = "";
+        slot.textContent = `Шаг ${i + 1}: ...`;
+      }
+      document.getElementById("m3bFeedback").textContent = "";
+    }
+
+    function checkOrder() {
+      if (userSequence.length < 5) {
+        document.getElementById("m3bFeedback").style.color = "var(--warning)";
+        document.getElementById("m3bFeedback").textContent = "Сначала расставь все 5 строк алгоритма!";
+        return;
+      }
+      let ok = 0;
+      for (let i = 0; i < 5; i++) {
+        const slot = document.getElementById(`slot-${i}`);
+        if (userSequence[i] === correctSequence[i]) {
+          slot.style.borderColor = "var(--success)";
+          ok++;
+        } else {
+          slot.style.borderColor = "var(--danger)";
+        }
+      }
+      const fb = document.getElementById("m3bFeedback");
+      if (ok === 5) {
+        state.m3bDone = true;
+        fb.style.color = "var(--success)";
+        fb.textContent = "Превосходно! Построчный алгоритм поиска максимума собран идеально.";
+        if (state.m3aDone && state.m3bDone) markStepDone(3);
+      } else {
+        fb.style.color = "var(--danger)";
+        fb.textContent = "Есть ошибки (красные рамки). Вспомни структуру: нач → ввод → ветвление → вывод → кон.";
+      }
+    }
+    initOrder();
+
+    // --- МОДУЛЬ 4: ИТОГОВЫЙ ТЕСТ С РАЗБОРОМ ОШИБОК ---
+    const quizData = [
+      {
+        q: "1. В чём главный недостаток словесного способа записи алгоритмов?",
+        options: [
+          "Его невозможно прочитать человеку без знания программирования",
+          "Многословность и возможность неоднозначного толкования отдельных команд",
+          "Словесным способом нельзя описать линейный алгоритм"
+        ],
+        correct: 1,
+        explain: "Естественный язык гибок, но допускает двусмысленности, что нарушает строгое свойство определённости алгоритма."
+      },
+      {
+        q: "2. Чем построчная запись на школьном алгоритмическом языке (псевдокоде) отличается от свободного словесного пересказа?",
+        options: [
+          "Использованием строгого набора служебных слов (алг, нач, кон, если, то) и размещением каждой команды на отдельной строке",
+          "Полным отсутствием слов русского языка",
+          "Использованием только графических ромбов и овалов"
+        ],
+        correct: 0,
+        explain: "Построчная запись структурирует алгоритм по строкам и задаёт чёткий синтаксис, близкий к языкам программирования."
+      },
+      {
+        q: "3. Что обозначает оператор «:=» в построчной записи алгоритма (например, k := k + 1)?",
+        options: [
+          "Сравнение левой и правой частей на равенство",
+          "Команду присваивания: вычислить выражение справа и записать результат в переменную слева",
+          "Операцию деления"
+        ],
+        correct: 1,
+        explain: "Символ := означает присваивание переменной нового значения."
+      },
+      {
+        q: "4. Какая фигура в языке блок-схем (ГОСТ) используется для записи операций вычисления и присваивания?",
+        options: ["Овал", "Параллелограмм", "Прямоугольник"],
+        correct: 2,
+        explain: "Прямоугольник — это блок процесса (выполнения действий и расчётов)."
+      },
+      {
+        q: "5. Сколько входов и выходов должно быть у блока решения (ромба) в корректной блок-схеме?",
+        options: [
+          "1 вход и 2 выхода («Да» и «Нет»)",
+          "2 входа и 1 выход",
+          "1 вход и 1 выход"
+        ],
+        correct: 0,
+        explain: "Ромб проверяет логическое условие, поэтому в него входит 1 стрелка, а выходят ровно 2 — для истины («Да») и лжи («Нет»)."
+      },
+      {
+        q: "6. В какую фигуру блок-схемы по стандарту ГОСТ помещают команды «ввод a, b» и «вывод S»?",
+        options: ["Прямоугольник", "Параллелограмм", "Шестиугольник"],
+        correct: 1,
+        explain: "Параллелограмм предназначен специально для операций ввода и вывода данных."
+      },
+      {
+        q: "7. Какой способ записи алгоритма лучше всего выбрать, если нужно наглядно показать на презентации сложную структуру ветвлений и переходов?",
+        options: ["Сплошной словесный абзац", "Язык блок-схем", "Двоичный машинный код"],
+        correct: 1,
+        explain: "Блок-схема визуально отображает все ветви и циклы алгоритма, делая его логику сразу понятной."
+      },
+      {
+        q: "8. Выполни построчный алгоритм: 1) a := 4; 2) b := 6; 3) a := a + b; 4) b := a * 2 - b. Чему равно итоговое значение переменной b?",
+        options: ["10", "14", "20"],
+        correct: 1,
+        explain: "После шага 3: a = 4 + 6 = 10. На шаге 4: b = 10 × 2 − 6 = 20 − 6 = 14."
+      }
+    ];
+    const quizAnswers = {};
+
+    function renderQuiz() {
+      const box = document.getElementById("finalQuizContainer");
+      box.innerHTML = "";
+      quizData.forEach((item, qIdx) => {
+        const div = document.createElement("div");
+        div.className = "quiz-q";
+        div.innerHTML = `
+          <div><strong>${item.q}</strong></div>
+          <div id="quiz-opts-${qIdx}">
+            ${item.options.map((opt, oIdx) => `
+              <button class="quiz-opt" onclick="selectQuiz(${qIdx}, ${oIdx}, this)">${opt}</button>
+            `).join("")}
+          </div>
+          <div class="quiz-explain" id="quiz-exp-${qIdx}"><strong>Пояснение:</strong> ${item.explain}</div>
+        `;
+        box.appendChild(div);
+      });
+    }
+
+    function selectQuiz(qIdx, oIdx, btn) {
+      quizAnswers[qIdx] = oIdx;
+      const box = document.getElementById(`quiz-opts-${qIdx}`);
+      box.querySelectorAll(".quiz-opt").forEach(b => b.classList.remove("selected", "correct", "wrong"));
+      btn.classList.add("selected");
+    }
+
+    function finishLesson() {
+      if (Object.keys(quizAnswers).length < quizData.length) {
+        alert("Ответь на все 8 вопросов теста перед завершением урока!");
+        return;
+      }
+
+      let score = 0;
+      quizData.forEach((item, qIdx) => {
+        const chosen = quizAnswers[qIdx];
+        const box = document.getElementById(`quiz-opts-${qIdx}`);
+        const exp = document.getElementById(`quiz-exp-${qIdx}`);
+        box.querySelectorAll(".quiz-opt").forEach((b, oIdx) => {
+          b.classList.remove("selected", "correct", "wrong");
+          if (oIdx === item.correct) b.classList.add("correct");
+          else if (oIdx === chosen && chosen !== item.correct) b.classList.add("wrong");
+        });
+        if (chosen === item.correct) {
+          score++;
+          exp.style.display = "none";
+        } else {
+          exp.style.display = "block";
+        }
+      });
+
+      const pct = Math.round((score / quizData.length) * 100);
+      let grade = 2;
+      let label = "Нужно повторить тему";
+      if (score >= 7) { grade = 5; label = "Отлично"; }
+      else if (score >= 5) { grade = 4; label = "Хорошо"; }
+      else if (score >= 4) { grade = 3; label = "Удовлетворительно"; }
+
+      markStepDone(4);
+      const mins = Math.max(1, Math.round(state.secondsElapsed / 60));
+      const practiceDone = [state.completedSteps[1], state.completedSteps[2], state.completedSteps[3]].filter(Boolean).length;
+      const code = `INF8-ALGREP-301126-${score}${grade}`;
+
+      document.getElementById("certStudentName").textContent = state.studentName || "Ученик 8 класса";
+      document.getElementById("certGradeText").textContent = `Оценка: ${grade} (${label})`;
+      document.getElementById("certStats").textContent = `Тест: ${score} из ${quizData.length} (${pct}%) • Время работы: ~${mins} мин.`;
+      document.getElementById("certPracticeSummary").textContent = `Выполнено практических модулей: ${practiceDone} из 3`;
+      document.getElementById("certCode").textContent = `Код проверки: ${code}`;
+      document.getElementById("certificateSection").style.display = "block";
+      document.getElementById("certificateSection").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function resetAll() {
+      if (confirm("Сбросить прогресс и пройти урок заново?")) {
+        location.reload();
+      }
+    }
+
+    renderQuiz();
+  </script>
+</body>
+</html>
